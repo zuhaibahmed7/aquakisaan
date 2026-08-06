@@ -1,0 +1,20 @@
+{
+  "name": "aquakisaan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AquaKisaan — AI-powered smart irrigation advisor for farmers in Pakistan (hackathon MVP)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "server": "npm run dev --workspace server",
+    "client": "npm run dev --workspace client",
+    "start": "npm run start --workspace server",
+    "build": "npm run build --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.4"
+  }
+}

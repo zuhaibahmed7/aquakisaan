@@ -1,0 +1,17 @@
+# Render Blueprint for AquaKisaan (Docker-based web service + persistent SQLite disk).
+# Deploy: create a "Blueprint" in the Render dashboard from this repo, or use the
+# "New > Blueprint" flow. Disk-backed services require a paid plan (Starter+).
+services:
+  - type: web
+    name: aquakisaan
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    disk:
+      name: aquakisaan-data
+      mountPath: /app/server/data
+      sizeGB: 1
+    envVars:
+      - key: COOKIE_SECURE
+        value: "true"

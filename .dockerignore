@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+client/dist
+server/data
+.git
+.gitignore
+*.log
+.env
+Dockerfile
+render.yaml
+README.md
+docs
