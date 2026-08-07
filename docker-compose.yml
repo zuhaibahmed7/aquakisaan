@@ -1,0 +1,16 @@
+# AquaKisaan — docker compose (used by the qwencloud ECS deploy; builds on the host).
+services:
+  app:
+    build: .
+    image: qwencloud-app:latest
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - COOKIE_SECURE=false
+    volumes:
+      - app-data:/app/server/data
+
+volumes:
+  app-data:

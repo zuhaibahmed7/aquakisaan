@@ -13,7 +13,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-EXPOSE 3001
+EXPOSE 8080
 
 # Root "start" runs the server workspace, which serves both the API and
 # client/dist (the server picks up process.env.PORT, set by Render).
